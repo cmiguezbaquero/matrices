@@ -3,440 +3,176 @@ public class Main {
     public static void main(String[] args) {
 
         System.out.println("Practicar mucho = aprobar :)");
-
     }
-    // -----------------------------------------------------
-    // 15. SUMAR MATRIZ
-    // -----------------------------------------------------
-    // MATRICES:
-    // SIEMPRE DOBLE FOR
-    // -----------------------------------------------------
-
-    public static int getMatrixSum(int[][] matrix){
-
-        int suma = 0;
-
-        // recorrer filas
-        for(int i = 0; i < matrix.length; i++){
-
-            // recorrer columnas
-            for(int j = 0; j < matrix[i].length; j++){
-
-                suma += matrix[i][j];
-            }
-        }
-
-        return suma;
-    }
+        // =====================================================
+        // ====================== MATRICES ======================
+        // =====================================================
 
 
+        // 1. SUMA MATRIZ
+        public static int getMatrixSum(int[][] matrix) {
 
-    // -----------------------------------------------------
-    // 16. DEVOLVER EL MAYOR DE UNA MATRIZ
-    // -----------------------------------------------------
+            int suma = 0;
 
-    public static int getMatrixMax(int[][] matrix){
+            for (int i = 0; i < matrix.length; i++) {
 
-        int max = matrix[0][0];
+                for (int j = 0; j < matrix[i].length; j++) {
 
-        for(int i = 0; i < matrix.length; i++){
-
-            for(int j = 0; j < matrix[i].length; j++){
-
-                if(matrix[i][j] > max){
-
-                    max = matrix[i][j];
+                    suma = suma + matrix[i][j];
                 }
             }
+
+            return suma;
         }
 
-        return max;
-    }
 
+        // 2. MÁXIMO MATRIZ
+        public static int getMatrixMax(int[][] matrix) {
 
+            int max = matrix[0][0];
 
-    // -----------------------------------------------------
-    // 17. DEVOLVER SOLO LOS PARES DE UNA MATRIZ
-    // -----------------------------------------------------
+            for (int i = 0; i < matrix.length; i++) {
 
-    public static int[] getEvenMatrix(int[][] matrix){
+                for (int j = 0; j < matrix[i].length; j++) {
 
-        // contar pares
-        int count = 0;
-
-        for(int i = 0; i < matrix.length; i++){
-
-            for(int j = 0; j < matrix[i].length; j++){
-
-                if(matrix[i][j] % 2 == 0){
-
-                    count++;
-                }
-            }
-        }
-
-        // crear array final
-        int[] result = new int[count];
-
-        int k = 0;
-
-        // rellenar
-        for(int i = 0; i < matrix.length; i++){
-
-            for(int j = 0; j < matrix[i].length; j++){
-
-                if(matrix[i][j] % 2 == 0){
-
-                    result[k] = matrix[i][j];
-
-                    k++;
-                }
-            }
-        }
-
-        return result;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 18. COMPROBAR SI TODA LA MATRIZ ES PRIMA
-    // -----------------------------------------------------
-
-    public static boolean isPrimeMatrix(int[][] matrix){
-
-        // recorrer filas
-        for(int i = 0; i < matrix.length; i++){
-
-            // recorrer columnas
-            for(int j = 0; j < matrix[i].length; j++){
-
-                int num = matrix[i][j];
-
-                // menores o iguales a 1 NO son primos
-                if(num <= 1){
-                    return false;
-                }
-
-                // comprobar divisores
-                for(int k = 2; k < num; k++){
-
-                    // si divide exacto => no primo
-                    if(num % k == 0){
-                        return false;
+                    if (matrix[i][j] > max) {
+                        max = matrix[i][j];
                     }
                 }
             }
+
+            return max;
         }
 
-        // si ninguno falló => todos son primos
-        return true;
-    }
 
+        // 3. CONTAR PARES MATRIZ → ARRAY
+        public static int[] getEvenMatrix(int[][] matrix) {
 
-    // -----------------------------------------------------
-    // 19. DIAGONAL PRINCIPAL
-    // -----------------------------------------------------
-    // IMPORTANTE:
-    // diagonal principal => [i][i]
-    // -----------------------------------------------------
+            int count = 0;
 
-    public static int[] getMainDiagonal(int[][] matrix){
+            for (int i = 0; i < matrix.length; i++) {
 
-        int[] result = new int[matrix.length];
+                for (int j = 0; j < matrix[i].length; j++) {
 
-        for(int i = 0; i < matrix.length; i++){
-
-            result[i] = matrix[i][i];
-        }
-
-        return result;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 20. DIAGONAL SECUNDARIA
-    // -----------------------------------------------------
-    // MUY IMPORTANTE:
-    // matrix.length - 1 - i
-    // -----------------------------------------------------
-
-    public static int[] getSecondaryDiagonal(int[][] matrix){
-
-        int[] result = new int[matrix.length];
-
-        for(int i = 0; i < matrix.length; i++){
-
-            result[i] = matrix[i][matrix.length - 1 - i];
-        }
-
-        return result;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 21. DEVOLVER EL MAYOR DE CADA FILA
-    // -----------------------------------------------------
-
-    public static int[] getMaxRow(int[][] matrix){
-
-        // un resultado por fila
-        int[] result = new int[matrix.length];
-
-        for(int i = 0; i < matrix.length; i++){
-
-            // empezamos con el primero de la fila
-            int max = matrix[i][0];
-
-            for(int j = 0; j < matrix[i].length; j++){
-
-                if(matrix[i][j] > max){
-
-                    max = matrix[i][j];
+                    if (matrix[i][j] % 2 == 0) {
+                        count++;
+                    }
                 }
             }
 
-            // guardar máximo de la fila
-            result[i] = max;
-        }
+            int[] result = new int[count];
 
-        return result;
-    }
+            int k = 0;
 
+            for (int i = 0; i < matrix.length; i++) {
 
+                for (int j = 0; j < matrix[i].length; j++) {
 
-    // -----------------------------------------------------
-    // 22. CONTAR NÚMEROS MAYORES QUE X
-    // -----------------------------------------------------
+                    if (matrix[i][j] % 2 == 0) {
 
-    public static int countGreaterMatrix(int[][] matrix, int num){
-
-        int contador = 0;
-
-        for(int i = 0; i < matrix.length; i++){
-
-            for(int j = 0; j < matrix[i].length; j++){
-
-                if(matrix[i][j] > num){
-
-                    contador++;
+                        result[k] = matrix[i][j];
+                        k++;
+                    }
                 }
             }
+
+            return result;
         }
 
-        return contador;
-    }
-    // -----------------------------------------------------
-    // 1. CONTAR CUÁNTOS CEROS HAY EN UN ARRAY
-    // -----------------------------------------------------
-    // MUY TÍPICO:
-    // - contar elementos
-    // - usar contador
-    // -----------------------------------------------------
 
-    public static int countZeros(int[] array){
+        // 4. MATRIZ SOLO PRIMOS (VALIDACIÓN TOTAL)
+        public static boolean isPrimeMatrix(int[][] matrix) {
 
-        int contador = 0;
+            for (int i = 0; i < matrix.length; i++) {
 
-        for(int num : array){
+                for (int j = 0; j < matrix[i].length; j++) {
 
-            if(num == 0){
+                    int num = matrix[i][j];
 
-                contador++;
-            }
-        }
+                    if (num <= 1) {
+                        return false;
+                    }
 
-        return contador;
-    }
+                    for (int k = 2; k < num; k++) {
 
-
-
-    // -----------------------------------------------------
-    // 2. CAMBIAR LOS NEGATIVOS POR POSITIVOS
-    // -----------------------------------------------------
-    // SI TE PIDEN:
-    // - transformar array
-    // - modificar números
-    // -----------------------------------------------------
-
-    public static int[] absoluteArray(int[] array){
-
-        int[] result = new int[array.length];
-
-        for(int i = 0; i < array.length; i++){
-
-            // si es negativo
-            if(array[i] < 0){
-
-                // cambiar signo
-                result[i] = array[i] * -1;
+                        if (num % k == 0) {
+                            return false;
+                        }
+                    }
+                }
             }
 
-            else{
-
-                result[i] = array[i];
-            }
+            return true;
         }
 
-        return result;
+
+        // 5. DIAGONAL PRINCIPAL
+        public static int[] getMainDiagonal(int[][] matrix) {
+
+            int[] result = new int[matrix.length];
+
+            for (int i = 0; i < matrix.length; i++) {
+
+                result[i] = matrix[i][i];
+            }
+
+            return result;
+        }
+
+
+        // 6. DIAGONAL SECUNDARIA
+        public static int[] getSecondaryDiagonal(int[][] matrix) {
+
+            int[] result = new int[matrix.length];
+
+            for (int i = 0; i < matrix.length; i++) {
+
+                result[i] = matrix[i][matrix.length - 1 - i];
+            }
+
+            return result;
+        }
+
+
+        // 7. MÁXIMO POR FILA
+        public static int[] getMaxRow(int[][] matrix) {
+
+            int[] result = new int[matrix.length];
+
+            for (int i = 0; i < matrix.length; i++) {
+
+                int max = matrix[i][0];
+
+                for (int j = 0; j < matrix[i].length; j++) {
+
+                    if (matrix[i][j] > max) {
+                        max = matrix[i][j];
+                    }
+                }
+
+                result[i] = max;
+            }
+
+            return result;
+        }
+
+
+        // 8. CONTAR MAYORES QUE X EN MATRIZ
+        public static int countGreaterMatrix(int[][] matrix, int num) {
+
+            int contador = 0;
+
+            for (int i = 0; i < matrix.length; i++) {
+
+                for (int j = 0; j < matrix[i].length; j++) {
+
+                    if (matrix[i][j] > num) {
+                        contador++;
+                    }
+                }
+            }
+
+            return contador;
+        }
     }
 
-
-
-    // -----------------------------------------------------
-    // 3. CONTAR NÚMEROS ENTRE DOS VALORES
-    // -----------------------------------------------------
-    // EJEMPLO:
-    // entre 5 y 10
-    // -----------------------------------------------------
-
-    public static int countBetween(int[] array, int min, int max){
-
-        int contador = 0;
-
-        for(int num : array){
-
-            // dentro del rango
-            if(num >= min && num <= max){
-
-                contador++;
-            }
-        }
-
-        return contador;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 4. MULTIPLICAR SOLO LOS PARES
-    // -----------------------------------------------------
-
-    public static int multiplyEven(int[] array){
-
-        int producto = 1;
-
-        for(int num : array){
-
-            if(num % 2 == 0){
-
-                producto *= num;
-            }
-        }
-
-        return producto;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 5. DEVOLVER LOS NÚMEROS MAYORES QUE X
-    // -----------------------------------------------------
-    // TÍPICO FILTRADO
-    // -----------------------------------------------------
-
-    public static int[] getGreaterThan(int[] array, int target){
-
-        int count = 0;
-
-        // contar
-        for(int num : array){
-
-            if(num > target){
-
-                count++;
-            }
-        }
-
-        int[] result = new int[count];
-
-        int j = 0;
-
-        // rellenar
-        for(int num : array){
-
-            if(num > target){
-
-                result[j] = num;
-
-                j++;
-            }
-        }
-
-        return result;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 6. COMPROBAR SI EXISTE UN NÚMERO
-    // -----------------------------------------------------
-
-    public static boolean containsNumber(int[] array, int target){
-
-        for(int num : array){
-
-            if(num == target){
-
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 7. DEVOLVER ÍNDICE DE UN NÚMERO
-    // -----------------------------------------------------
-    // SI NO EXISTE:
-    // devolver -1
-    // -----------------------------------------------------
-
-    public static int indexOf(int[] array, int target){
-
-        for(int i = 0; i < array.length; i++){
-
-            if(array[i] == target){
-
-                return i;
-            }
-        }
-
-        return -1;
-    }
-
-
-
-    // -----------------------------------------------------
-    // 8. DUPLICAR TODOS LOS ELEMENTOS
-    // -----------------------------------------------------
-    // EJEMPLO:
-    // {1,2}
-    //
-    // RESULTADO:
-    // {1,1,2,2}
-    // -----------------------------------------------------
-
-    public static int[] duplicateArray(int[] array){
-
-        int[] result = new int[array.length * 2];
-
-        int k = 0;
-
-        for(int num : array){
-
-            result[k] = num;
-            k++;
-
-            result[k] = num;
-            k++;
-        }
-
-        return result;
-    }
-
-}
